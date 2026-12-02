@@ -1,0 +1,31 @@
+data_processing:
+  # Rows from this year are used for training/evaluation, the other year is
+  # treated as unseen "production" data for monitoring.
+  train_year: 2011
+  production_year: 2012
+
+  # Dropped before modelling. casual + registered == cnt (target leakage!),
+  # instant is a row id.
+  leakage_columns: [instant, casual, registered]
+
+  validation:
+    required_columns:
+      [instant, dteday, season, yr, mnth, hr, holiday, weekday, workingday,
+       weathersit, temp, atemp, hum, windspeed, casual, registered, cnt]
+    # Inclusive bounds. temp/atemp/hum/windspeed are normalised to [0, 1] in the source.
+    ranges:
+      season: {min: 1, max: 4}
+      yr: {min: 0, max: 1}
+      mnth: {min: 1, max: 12}
+      hr: {min: 0, max: 23}
+      holiday: {min: 0, max: 1}
+      weekday: {min: 0, max: 6}
+      workingday: {min: 0, max: 1}
+      weathersit: {min: 1, max: 4}
+      temp: {min: 0.0, max: 1.0}
+      atemp: {min: 0.0, max: 1.0}
+      hum: {min: 0.0, max: 1.0}
+      windspeed: {min: 0.0, max: 1.0}
+      casual: {min: 0}
+      registered: {min: 0}
+      cnt: {min: 0}

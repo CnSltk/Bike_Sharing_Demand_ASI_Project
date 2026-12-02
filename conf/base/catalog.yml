@@ -1,2 +1,22 @@
 # Data catalog: every dataset the pipelines read or write is registered here.
 # See https://docs.kedro.org/en/stable/data/data_catalog.html
+
+# --- data_processing -------------------------------------------------------
+hour_raw:
+  type: pandas.CSVDataset
+  filepath: data/01_raw/hour.csv   # tracked by DVC (data/01_raw/hour.csv.dvc)
+
+hour_validated:
+  type: MemoryDataset              # same rows as hour_raw, only passes validation
+
+hour_preprocessed:
+  type: pandas.ParquetDataset
+  filepath: data/02_intermediate/hour_preprocessed.parquet
+
+train_2011:
+  type: pandas.ParquetDataset
+  filepath: data/05_model_input/train_2011.parquet
+
+production_2012:
+  type: pandas.ParquetDataset
+  filepath: data/05_model_input/production_2012.parquet

@@ -17,6 +17,60 @@ uv sync --frozen          # creates .venv from uv.lock, exactly reproducible
 uv run kedro registry list
 ```
 
+## Data (DVC)
+
+The raw data `data/01_raw/hour.csv` is versioned with [DVC](https://dvc.org): git only
+stores the small pointer file `data/01_raw/hour.csv.dvc` (md5 hash + size); the CSV
+itself lives in the DVC remote.
+
+```bash
+uv run dvc pull           # downloads data/01_raw/hour.csv from the DVC remote
+```
+
+> **DVC remote:** _TODO, see "DVC remote setup" below._ Credentials are never
+> committed: they go in `.dvc/config.local` (git-ignored) or environment variables.
+
+### Source and license
+
+- **Dataset:** Bike Sharing Dataset, UCI Machine Learning Repository,
+  <https://archive.ics.uci.edu/dataset/275/bike+sharing+dataset>
+  (`hour.csv`: 17,379 hourly records, Capital Bikeshare, Washington D.C., 2011–2012).
+- **License:** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- **Citation:** Fanaee-T, H. & Gama, J. (2013). *Event labeling combining ensemble
+  detectors and background knowledge.* Progress in Artificial Intelligence, 2, 113–127.
+  <https://doi.org/10.1007/s13748-013-0040-3>
+
+## Pipelines (Kedro)
+
+```bash
+uv run kedro run                              # all pipelines
+uv run kedro run --pipeline data_processing   # only data processing
+```
+
+**`data_processing`** (`src/bike_mlops/pipelines/data_processing/`)
+
+| Node | Input → Output | What it does |
+|------|----------------|--------------|
+| `validate_raw_data_node` | `hour_raw` → `hour_validated` | Checks required columns, missing values, dates and value ranges (e.g. `hr` 0–23, `temp` 0–1). Fails with one clear message listing every problem. |
+| `preprocess_hours_node` | `hour_validated` → `hour_preprocessed` | Drops `instant` (row id) and `casual` + `registered` (**leakage**: they sum to the target `cnt`), parses `dteday`, sorts by time. |
+| `split_by_year_node` | `hour_preprocessed` → `train_2011`, `production_2012` | 2011 = training data, 2012 = "production" data for monitoring. |
+
+All datasets are registered in `conf/base/catalog.yml`. Parameters (years, leakage
+columns, validation ranges) are in `conf/base/parameters_data_processing.yml`, so
+they can be changed without touching code, e.g.:
+
+```bash
+uv run kedro run --pipeline data_processing --params "data_processing.train_year=2012,data_processing.production_year=2011"
+```
+
+## Tests
+
+```bash
+uv run pytest
+```
+
+## Dependencies
+
 Add a dependency with `uv add <package>` (or `uv add --dev <package>`) and commit
 both `pyproject.toml` and `uv.lock`.
 
