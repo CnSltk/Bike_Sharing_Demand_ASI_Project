@@ -23,12 +23,40 @@ The raw data `data/01_raw/hour.csv` is versioned with [DVC](https://dvc.org): gi
 stores the small pointer file `data/01_raw/hour.csv.dvc` (md5 hash + size); the CSV
 itself lives in the DVC remote.
 
+The DVC remote is a private [Backblaze B2](https://www.backblaze.com/cloud-storage)
+bucket, accessed through B2's S3-compatible API (remote `origin` in `.dvc/config`).
+Reading and writing needs the team's B2 application key, which you get from Derya
+privately (never via the repo, issues or chat logs).
+
+**One-time setup (each team member):**
+
+1. Store the key **locally only**. These commands write to `.dvc/config.local`,
+   which is git-ignored, so the key never ends up in the repo:
+
+   ```bash
+   uv run dvc remote modify origin --local access_key_id <B2 keyID>
+   uv run dvc remote modify origin --local secret_access_key <B2 applicationKey>
+   ```
+
+   (Alternative: export `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY` in your shell.)
+
+2. Download the data:
+
+   ```bash
+   uv run dvc pull           # downloads data/01_raw/hour.csv
+   ```
+
+**Changing the data:** edit/replace the file, then
+
 ```bash
-uv run dvc pull           # downloads data/01_raw/hour.csv from the DVC remote
+uv run dvc add data/01_raw/hour.csv   # updates the .dvc pointer (new md5)
+uv run dvc push                       # uploads the new version to B2
+git add data/01_raw/hour.csv.dvc && git commit -m "Update data"
 ```
 
-> **DVC remote:** _TODO, see "DVC remote setup" below._ Credentials are never
-> committed: they go in `.dvc/config.local` (git-ignored) or environment variables.
+In CI the key comes from the GitHub secrets `B2_KEY_ID` and `B2_APPLICATION_KEY`,
+exposed to DVC as `AWS_ACCESS_KEY_ID` / `AWS_SECRET_ACCESS_KEY`. It is never
+committed or printed.
 
 ### Source and license
 
