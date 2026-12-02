@@ -179,7 +179,7 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "dvc", specifier = ">=3.50" },
-    { name = "kedro", specifier = ">=1.0,<2.0" },
+    { name = "kedro", specifier = ">=1.7,<1.8" },
     { name = "kedro-datasets", extras = ["pandas-csvdataset", "pandas-parquetdataset"], specifier = ">=8.0" },
     { name = "pandas", specifier = ">=2.2" },
     { name = "pyarrow", specifier = ">=15.0" },
@@ -868,7 +868,7 @@ wheels = [
 
 [[package]]
 name = "kedro"
-version = "1.8.0"
+version = "1.7.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "attrs" },
@@ -888,9 +888,9 @@ dependencies = [
     { name = "tomli-w" },
     { name = "typing-extensions" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/c6/64/fe2f75ef94fa63b2bee1520febc4df8219cab282d0747388a4e728a109e2/kedro-1.8.0.tar.gz", hash = "sha256:e732a8f98e671be0dedfc047d309c8f3e1b745788a1b9f34d0d2721ef2cef2f0", size = 226673, upload-time = "2026-11-09T12:36:04.01Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/c6/1d/64c93b4fc1e36513528429d2e0e16f776ef537b5305abca3a0015b740e0e/kedro-1.7.0.tar.gz", hash = "sha256:50b654c0f6ec79c465bc913c1680ea6ad35fff287160262dce7f9d4c1bdbd493", size = 210797, upload-time = "2026-09-28T16:13:27.433Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/57/97/ecd04daa40510534f128e604208468935d2732636e9cff7480f171940379/kedro-1.8.0-py3-none-any.whl", hash = "sha256:7379554be58f7da8e5131550465c174069a497377c3e0dc6675dd0df59c90929", size = 266222, upload-time = "2026-11-09T12:36:02.425Z" },
+    { url = "https://files.pythonhosted.org/packages/20/34/0e59b24df34190198129834e1e35a027767f695196e2acc77e6edd77463b/kedro-1.7.0-py3-none-any.whl", hash = "sha256:488701a27c7d595b62a611cb23596953a9929fe5cc42a376c28abe26654c2438", size = 248245, upload-time = "2026-09-28T16:13:26.25Z" },
 ]
 
 [[package]]
@@ -1068,15 +1068,15 @@ wheels = [
 
 [[package]]
 name = "omegaconf"
-version = "2.3.1"
+version = "2.3.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "antlr4-python3-runtime" },
     { name = "pyyaml" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/ce/3d/e4b57b8d9008c6ebe0d5eff901f91d5700cf7bdb8c8863df817463a7fd5e/omegaconf-2.3.1.tar.gz", hash = "sha256:e5e7de64aeebeddaf8e6d3f7a783b32ac2a01c0fbd9c878012caecb891a1f42a", size = 3298472, upload-time = "2026-06-11T05:05:12.885Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/09/48/6388f1bb9da707110532cb70ec4d2822858ddfb44f1cdf1233c20a80ea4b/omegaconf-2.3.0.tar.gz", hash = "sha256:d5d4b6d29955cc50ad50c46dc269bcd92c6e00f5f90d23ab5fee7bfca4ba4cc7", size = 3298120, upload-time = "2022-12-08T20:59:22.753Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/a4/0e/152509871bf30df6fc38569f52a2db9b55dd41aae957adae50a053ac7778/omegaconf-2.3.1-py3-none-any.whl", hash = "sha256:3d701d14e9a8828f1edd28bb70b725908b34277cdd72cf7d6a83f94dadc6b6a0", size = 79502, upload-time = "2026-06-11T05:05:09.954Z" },
+    { url = "https://files.pythonhosted.org/packages/e3/94/1843518e420fa3ed6919835845df698c7e27e183cb997394e4a670973a65/omegaconf-2.3.0-py3-none-any.whl", hash = "sha256:7b4df175cdb08ba400f45cae3bdcae7ba8365db4d165fc65fd04b050ab63b46b", size = 79500, upload-time = "2022-12-08T20:59:19.686Z" },
 ]
 
 [[package]]
