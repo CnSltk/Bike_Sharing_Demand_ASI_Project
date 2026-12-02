@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+
+# Kedro: local config holds secrets and machine-specific settings
+conf/local/**
+!conf/local/.gitkeep
+!conf/local/credentials.yml.example
+info.log
+errors.log
+logs/
+
+# Data is versioned with DVC, not git
+data/**
+!data/**/
+!data/**/.gitkeep
+!data/**/*.dvc
+
+# Secrets
+.env
+*.pem
+credentials.json
+
+# MLflow
+mlruns/
+mlartifacts/

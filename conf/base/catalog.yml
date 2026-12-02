@@ -1,0 +1,2 @@
+# Data catalog: every dataset the pipelines read or write is registered here.
+# See https://docs.kedro.org/en/stable/data/data_catalog.html

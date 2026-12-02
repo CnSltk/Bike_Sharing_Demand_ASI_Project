@@ -1,0 +1,42 @@
+[project]
+name = "bike-mlops"
+version = "0.1.0"
+description = "Hourly bike rental demand prediction (UCI Bike Sharing) with a full MLOps lifecycle."
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "kedro>=1.0,<2.0",
+    "kedro-datasets[pandas-csvdataset,pandas-parquetdataset]>=8.0",
+    "pandas>=2.2",
+    "pyarrow>=15.0",
+    "dvc>=3.50",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.6",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/bike_mlops"]
+
+[project.scripts]
+bike-mlops = "bike_mlops.__main__:main"
+
+[tool.kedro]
+package_name = "bike_mlops"
+project_name = "Bike Sharing MLOps"
+kedro_init_version = "1.0.0"
+source_dir = "src"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.kedro_telemetry]
+project_id = "2786c8b18e664355a9066d51b1835b51"

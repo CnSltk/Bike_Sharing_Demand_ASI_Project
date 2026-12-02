@@ -1,0 +1,2 @@
+# Project-wide parameters. Pipeline-specific parameters live in
+# conf/base/parameters_<pipeline_name>.yml
